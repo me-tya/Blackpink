@@ -64,7 +64,14 @@
     import { getFirestore, collection, addDoc, doc, getDoc, onSnapshot, query, orderBy, serverTimestamp, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
     // Firebase web config boleh berada di frontend. Firestore Rules yang melindungi data.
-    const firebaseConfig = { apiKey: '', authDomain: '', projectId: '', appId: '' };
+    const firebaseConfig = {
+      apiKey: 'AIzaSyAslTd2n2Q0_YKC5z4th46Z4XFzP6Zsz18',
+      authDomain: 'blackpink-47d86.firebaseapp.com',
+      projectId: 'blackpink-47d86',
+      storageBucket: 'blackpink-47d86.firebasestorage.app',
+      messagingSenderId: '496024830827',
+      appId: '1:496024830827:web:54939a7372a23be16f422e'
+    };
     const hasFirebase = Object.values(firebaseConfig).every(Boolean);
     const storageKey = 'pink-ledger-transactions-v1';
     let data = [];
