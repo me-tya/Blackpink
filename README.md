@@ -1,43 +1,30 @@
-# Pink Ledger · Kas Tim
+# Blush Diary — Kas Tim
 
-Aplikasi kas bersama Blackpink dengan tema hitam-pink, dashboard interaktif, tampilan responsif untuk ponsel, impor Excel, ekspor CSV, transaksi tersinkron, dan album foto.
+Aplikasi kas tim mobile-friendly dengan dashboard, transaksi pemasukan/pengeluaran, impor Excel, ekspor CSV, album dokumentasi, referensi kuliner, serta sinkronisasi Firebase.
+
+## Publikasi
+
+- GitHub Pages: https://me-tya.github.io/Blackpink/
+- Repository: https://github.com/me-tya/Blackpink
+- Firebase project: `blackpink-47d86`
+
+## Login dan role
+
+1. Aktifkan Google Authentication dan Cloud Firestore pada Firebase.
+2. Salin isi `firestore.rules` ke tab **Firestore Database → Rules**, lalu klik **Publish**.
+3. Login pertama kali, lalu ambil UID akun Google dari Firebase Authentication.
+4. Buat dokumen Firestore `members/{UID}` dengan field `name` (string), `email` (string sama dengan Gmail akun), dan `role` (string `admin`). Admin pertama ini kemudian dapat mengundang anggota dari **ikon profil → Pengaturan → Pengguna**.
+5. Admin memasukkan nama, Gmail, tanggal lahir, role, serta foto. Pemilik Gmail mengaktifkan akun dengan login Google memakai alamat yang sama.
+
+Role `admin` mengelola pengguna dan pengaturan. Role `bendahara` dapat mengelola transaksi. Anggota dapat mencatat transaksi dan mengelola item album miliknya.
+
+## Album dan foto
+
+- Tab **Dokumentasi** menerima unggahan foto.
+- Tab **Referensi kuliner** dapat menyimpan tautan tempat makan dan URL thumbnail gambar. Untuk thumbnail, gunakan URL gambar langsung yang dapat dibuka publik.
+- Unggahan cloud memerlukan Firebase Storage. Project Firebase baru saat ini meminta paket Blaze untuk Storage; jangan aktifkan billing sebelum pengelola menyetujui biayanya. Jika belum diaktifkan, link dan thumbnail langsung tetap dapat digunakan; unggahan foto ke cloud akan gagal sampai Firebase Storage tersedia. Mode lokal tetap mendukung foto di perangkat itu saja.
+- Foto profil dipotong di browser (geser, atur zoom), disimpan sebagai gambar kecil pada profil Firestore.
 
 ## Privasi data
 
-Repository ini hanya berisi kode dan aturan akses. Jangan menambahkan nama anggota, nominal kas, foto, atau riwayat transaksi ke file kode. Transaksi disimpan di Cloud Firestore. Foto album disimpan di Firebase Storage setelah fitur Storage diaktifkan.
-
-## Aplikasi
-
-GitHub Pages: https://me-tya.github.io/Blackpink/
-
-## Menjalankan dan menyinkronkan kas
-
-1. Di Firebase, aktifkan Google pada Authentication dan buat database Cloud Firestore.
-2. Tambahkan domain `me-tya.github.io` di Authentication → Settings → Authorized domains.
-3. Salin `firestore.rules` ke Firestore → Rules, lalu klik Publish.
-4. Setiap anggota masuk sekali dengan tombol **Masuk Google**. Catat UID dari Authentication, lalu buat dokumen `members/{UID}` melalui tab Data Firestore dengan isi `{ "role": "anggota" }`. Untuk bendahara, isi `{ "role": "bendahara" }`.
-5. Anggota yang terdaftar melihat data kas bersama secara langsung.
-
-## Memasukkan workbook kas
-
-Di dashboard tekan **Impor Excel**, lalu pilih file `Kas_Tim_2024-2026.xlsx`. Impor membaca sheet **Buku Kas** dan aman diulang tanpa menggandakan baris karena memakai ID yang konsisten. Untuk database bersama, lakukan impor setelah masuk sebagai anggota yang telah didaftarkan. Setelah proses selesai, saldo dihitung dari seluruh transaksi yang ada di database.
-
-## Album foto
-
-Album berjalan lokal bila aplikasi digunakan tanpa Firebase. Agar foto bisa dibagikan dan tampil di semua perangkat:
-
-1. Aktifkan Firebase Storage pada project.
-2. Salin `storage.rules` ke Firebase Console → Storage → Rules, lalu publish.
-3. Gunakan akun anggota terdaftar untuk mengunggah foto.
-
-**Perhatian biaya:** Firebase Storage untuk project baru memerlukan paket Blaze (pay-as-you-go). Biaya dapat timbul berdasarkan pemakaian. Aplikasi tidak mengubah paket Firebase atau mengaktifkan penagihan secara otomatis. Persetujuan pengelola diperlukan sebelum mengaktifkannya.
-
-## Fitur
-
-- Saldo kas, ringkasan bulan berjalan, grafik enam bulan, dan transaksi terbaru.
-- Impor Excel dan ekspor CSV.
-- Pencarian, filter, pencatatan, ubah, dan hapus transaksi.
-- Daftar anggota dari nama yang tercatat.
-- Album foto dengan kompresi gambar sebelum disimpan.
-- Layout responsif ponsel dan desktop.
-- Mode lokal untuk mencoba tanpa database. Data lokal tidak dibagikan antarperangkat.
+Jangan simpan data kas pribadi dalam repository publik. Transaksi, anggota, audit, traffic, dan pengaturan aplikasi disimpan di Firebase. Firestore Rules harus dipublikasikan agar role admin/member berlaku.
