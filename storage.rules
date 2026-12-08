@@ -2,24 +2,21 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     function isMember() {
-      return request.auth != null
-        && firestore.exists(/databases/(default)/documents/members/$(request.auth.uid));
+      return request.auth != null && firestore.exists(/databases/(default)/documents/members/$(request.auth.uid));
     }
-
+    function isAdmin() {
+      return isMember() && firestore.get(/databases/(default)/documents/members/$(request.auth.uid)).data.role == 'admin';
+    }
     function isTreasurer() {
-      return isMember()
-        && firestore.get(/databases/(default)/documents/members/$(request.auth.uid)).data.role == 'bendahara';
+      return isMember() && firestore.get(/databases/(default)/documents/members/$(request.auth.uid)).data.role == 'bendahara';
     }
-
     match /albums/{uid}/{fileName} {
       allow read: if isMember();
-      allow create: if isMember()
-        && request.auth.uid == uid
+      allow create: if isMember() && request.auth.uid == uid
         && request.resource.size < 5 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
       allow update: if false;
-      allow delete: if isMember()
-        && (request.auth.uid == uid || isTreasurer());
+      allow delete: if isAdmin() || isTreasurer() || (isMember() && request.auth.uid == uid);
     }
   }
 }
