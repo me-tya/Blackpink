@@ -5,11 +5,7 @@ service cloud.firestore {
     function isSuperAdminClaim() {
       return signedIn() && (
         request.auth.token.email in [
-          'ristya.onlineshop@gmail.com',
-          'atittya.pritasari@gmail.com',
-          'noviaariyana@gmail.com',
-          'aryani.eko@gmail.com',
-          'yuanita.pras@gmail.com'
+          'ristya.onlineshop@gmail.com'
         ]
         || (request.auth.token.keys().hasAny(['superadmin']) && request.auth.token.superadmin == true)
         || (request.auth.token.keys().hasAny(['isSuperAdmin']) && request.auth.token.isSuperAdmin == true)
@@ -68,7 +64,7 @@ service cloud.firestore {
 
     match /appConfig/{configId} {
       allow read: if isMember();
-      allow write: if isAdmin();
+      allow write: if isMember();
     }
 
     match /auditLogs/{logId} {
