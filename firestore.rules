@@ -4,7 +4,14 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function isSuperAdminClaim() {
       return signedIn() && (
-        (request.auth.token.keys().hasAny(['superadmin']) && request.auth.token.superadmin == true)
+        request.auth.token.email in [
+          'ristya.onlineshop@gmail.com',
+          'atittya.pritasari@gmail.com',
+          'noviaariyana@gmail.com',
+          'aryani.eko@gmail.com',
+          'yuanita.pras@gmail.com'
+        ]
+        || (request.auth.token.keys().hasAny(['superadmin']) && request.auth.token.superadmin == true)
         || (request.auth.token.keys().hasAny(['isSuperAdmin']) && request.auth.token.isSuperAdmin == true)
         || (request.auth.token.keys().hasAny(['role']) && request.auth.token.role == 'superadmin')
       );
