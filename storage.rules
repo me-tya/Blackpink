@@ -5,7 +5,7 @@ service firebase.storage {
       return request.auth != null && firestore.exists(/databases/(default)/documents/members/$(request.auth.uid));
     }
     function isAdmin() {
-      return isMember() && firestore.get(/databases/(default)/documents/members/$(request.auth.uid)).data.role == 'admin';
+      return isMember() && firestore.get(/databases/(default)/documents/members/$(request.auth.uid)).data.role in ['admin', 'superadmin'];
     }
     function isTreasurer() {
       return isMember() && firestore.get(/databases/(default)/documents/members/$(request.auth.uid)).data.role == 'bendahara';
