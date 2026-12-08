@@ -16,7 +16,7 @@ Aplikasi kas tim mobile-friendly dengan dashboard, transaksi pemasukan/pengeluar
 4. Buat dokumen Firestore `members/{UID}` dengan field `name` (string), `email` (string sama dengan Gmail akun), dan `role` (string `admin`). Admin pertama ini kemudian dapat mengundang anggota dari **ikon profil → Pengaturan → Pengguna**.
 5. Admin memasukkan nama, Gmail, tanggal lahir, role, serta foto. Pemilik Gmail mengaktifkan akun dengan login Google memakai alamat yang sama.
 
-Role `admin` mengelola pengguna dan pengaturan. Role `bendahara` dapat mengelola transaksi. Anggota dapat mencatat transaksi dan mengelola item album miliknya.
+Role `admin` atau `superadmin` mengelola pengguna dan pengaturan. Role `bendahara` dapat mengelola transaksi. Anggota dapat mencatat transaksi dan mengelola item album miliknya.
 
 ## Album dan foto
 
