@@ -6,7 +6,7 @@ service cloud.firestore {
       return signedIn() && exists(/databases/$(database)/documents/members/$(request.auth.uid));
     }
     function isAdmin() {
-      return isMember() && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == 'admin';
+      return isMember() && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role in ['admin', 'superadmin'];
     }
     function isTreasurer() {
       return isMember() && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == 'bendahara';
