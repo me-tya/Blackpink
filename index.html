@@ -90,7 +90,7 @@
     .fm-bars{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid #464044;border-radius:9px 9px 0 0;padding:6px 2px 0}
     .fm-bars i{display:block;width:min(15px,42%);border-radius:5px 5px 1px 1px;transition:height .45s cubic-bezier(.2,.8,.2,1)}
     .b-in,.lg-in{background:#81cfb1}.b-out,.lg-out{background:#ef6ca7}
-    .fm:not(.sel) .fm-bars i{opacity:.62}.fm.sel .fm-bars{background:#ffffff0d}
+    .fm:not(.sel) .fm-bars i{opacity:.62}.fm.sel .fm-bars{background:transparent}
     .fm-lbl{font-size:9.5px;color:#a79aa1;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:clip}.fm.sel .fm-lbl{color:#fff;font-weight:800}
     .flow-chart.dense .fm-lbl{font-size:8.5px}
     .flow-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:10.5px;color:#d5c8cf;margin:8px 0}
@@ -177,7 +177,7 @@
     html[data-theme=light] .label-group{background:#fff9fb;border-color:#f3dbe5}html[data-theme=light] .label-group summary{color:#3d2b36}html[data-theme=light] .label-group summary small,html[data-theme=light] .label-group summary:after{color:#73586a}html[data-theme=light] .label-grid .field label{color:#5c4452}
     html[data-theme=light] .fb-error{background:#fff0f3;border-color:#f2b8c8;color:#8a2f4b}html[data-theme=light] .fb-error small{color:#8f4a62}
     html[data-theme=light] .diag-row{background:#fff9fb;border-color:#f3dbe5}html[data-theme=light] .diag-row b{color:#3d2b36}html[data-theme=light] .diag-row small{color:#6e5363}html[data-theme=light] .diag-row.ok>span{background:#dcf4e9;color:#1c7656}html[data-theme=light] .diag-row.bad>span{background:#ffe1e8;color:#a52e52}html[data-theme=light] .diag-row.warn>span{background:#fff1d0;color:#7f5c08}
-    html[data-theme=light] .fm-bars{border-color:#f0d9e3}html[data-theme=light] .fm.sel .fm-bars{background:#ffeef4}html[data-theme=light] .fm-lbl{color:#73586a}html[data-theme=light] .fm.sel .fm-lbl{color:#3d2b36}
+    html[data-theme=light] .fm-bars{border-color:#f0d9e3}html[data-theme=light] .fm.sel .fm-bars{background:transparent}html[data-theme=light] .fm-lbl{color:#73586a}html[data-theme=light] .fm.sel .fm-lbl{color:#3d2b36}
     html[data-theme=light] .b-in,html[data-theme=light] .lg-in{background:#7fd1b0}html[data-theme=light] .b-out,html[data-theme=light] .lg-out{background:#f07aaa}
     html[data-theme=light] .flow-legend{color:#5c4452}html[data-theme=light] .lg-hint{color:#7a5f6e}
     html[data-theme=light] .flow-detail{background:#fff8fb;border-color:#f3dbe5;color:#5f4a56}html[data-theme=light] .flow-detail b{color:#3d2b36}html[data-theme=light] .flow-detail .pos{color:#1c7656}html[data-theme=light] .flow-detail .neg{color:#b0336d}
@@ -317,6 +317,10 @@
     @media(max-width:370px){.donut-center b{font-size:10px}}
     .activity-dot.cat-ic{background:var(--tint,#fff0f5);padding:4px}.activity-dot.cat-ic svg{width:100%;height:100%;display:block}
     html[data-theme=light] .activity-dot.cat-ic{background:var(--tint,#fff0f5)}
+    *{-webkit-tap-highlight-color:transparent}
+    .fm{border-radius:14px;padding:4px 2px 6px;transition:background .15s}.fm:focus{outline:none}.fm:focus-visible{outline:2px solid #e8c25a;outline-offset:1px}
+    .fm.sel{background:#3a3220}.fm:active{background:#3a322099}
+    html[data-theme=light] .fm.sel{background:#fff3c4}html[data-theme=light] .fm:active{background:#fff3c499}
     #typeField[hidden]{display:none}
     .import-help{font-size:11px;color:#a79aa1;margin:8px 0 0;line-height:1.5}.import-help b{color:#e3d3db}
   </style>
@@ -439,7 +443,7 @@
     function clearPhotoUrls(){for(const url of photoObjectUrls.values())URL.revokeObjectURL(url);photoObjectUrls.clear()}
 
 
-    const APP_VERSION='2026-12-09 v17';
+    const APP_VERSION='2026-12-09 v18';
     try{document.getElementById('appVersion').textContent='Versi '+APP_VERSION}catch{}
     const FB_ERRORS={
       'auth/unauthorized-domain':['Domain belum diizinkan untuk login Google.','Firebase Console → Authentication → Settings → Authorized domains → Add domain: me-tya.github.io'],
