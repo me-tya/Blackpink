@@ -62,6 +62,21 @@ service cloud.firestore {
       allow delete: if isAdmin() || isTreasurer() || (isMember() && resource.data.createdBy == request.auth.uid);
     }
 
+    match /albums/{albumId} {
+      allow read: if isMember();
+      allow create: if isMember() && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() > 0;
+      allow update: if isAdmin() || isTreasurer() || (isMember() && resource.data.createdBy == request.auth.uid);
+      allow delete: if isAdmin() || isTreasurer() || (isMember() && resource.data.createdBy == request.auth.uid);
+    }
+
+    match /photoFiles/{photoId} {
+      allow read: if isMember();
+      allow create: if isMember() && request.resource.data.createdBy == request.auth.uid;
+      allow update: if false;
+      allow delete: if isAdmin() || isTreasurer() || (isMember() && resource.data.createdBy == request.auth.uid);
+    }
+
     match /appConfig/{configId} {
       allow read: if isMember();
       allow write: if isMember();
