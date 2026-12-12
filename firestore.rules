@@ -4,7 +4,8 @@ service cloud.firestore {
     // Mode lihat saja:
     // - Siapa pun yang membuka aplikasi otomatis masuk anonim (Firebase Anonymous Auth)
     //   dan hanya dapat MELIHAT data.
-    // - Hanya superadmin (ristya.onlineshop@gmail.com, login Google) yang dapat mengubah data.
+    // - Yang dapat mengubah data: superadmin (ristya.onlineshop@gmail.com) dan
+    //   anggota ber-role admin yang login Google (diundang lewat Manajemen pengguna).
     function signedIn() { return request.auth != null; }
     function isSuperAdminClaim() {
       return signedIn() && (
@@ -17,13 +18,26 @@ service cloud.firestore {
       );
     }
     function isViewer() { return signedIn(); }
-    function isAdmin() { return isSuperAdminClaim(); }
+    function hasMemberDoc() {
+      return signedIn() && exists(/databases/$(database)/documents/members/$(request.auth.uid));
+    }
+    function isAdmin() {
+      return isSuperAdminClaim()
+        || (hasMemberDoc() && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role in ['admin', 'superadmin']);
+    }
 
     match /members/{uid} {
       allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
-      allow create: if signedIn() && request.auth.uid == uid && isSuperAdminClaim()
+      allow create: if (signedIn() && request.auth.uid == uid && isSuperAdminClaim()
           && request.resource.data.email == request.auth.token.email
-          && request.resource.data.role == 'superadmin';
+          && request.resource.data.role == 'superadmin')
+        || (signedIn() && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/invites/$(request.auth.token.email))
+          && request.resource.data.email == request.auth.token.email
+          && request.resource.data.role == get(/databases/$(database)/documents/invites/$(request.auth.token.email)).data.role
+          && request.resource.data.name == get(/databases/$(database)/documents/invites/$(request.auth.token.email)).data.name
+          && request.resource.data.birthday == get(/databases/$(database)/documents/invites/$(request.auth.token.email)).data.birthday
+          && request.resource.data.photoData == get(/databases/$(database)/documents/invites/$(request.auth.token.email)).data.photoData);
       allow update, delete: if isAdmin();
     }
 

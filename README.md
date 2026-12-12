@@ -11,7 +11,7 @@ Aplikasi kas tim mobile-friendly dengan dashboard, transaksi pemasukan/pengeluar
 ## Mode lihat saja tanpa login (mulai v29)
 
 - Semua pengunjung langsung masuk tanpa login (Firebase Anonymous Auth) dan **hanya dapat melihat** saldo, transaksi, dan album.
-- Hanya superadmin `ristya.onlineshop@gmail.com` yang dapat mengubah data: menu profil → **Masuk admin (Google)**.
+- Yang dapat mengubah data: superadmin `ristya.onlineshop@gmail.com` dan anggota ber-role **admin** yang diundang lewat Manajemen pengguna, setelah login lewat menu profil → **Masuk admin (Google)**.
 
 Pengaturan Firebase:
 1. Authentication → Sign-in method → **Anonymous** → Enable → Save.
