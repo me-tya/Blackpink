@@ -8,7 +8,18 @@ Aplikasi kas tim mobile-friendly dengan dashboard, transaksi pemasukan/pengeluar
 - Repository: https://github.com/me-tya/Blackpink
 - Firebase project: `blackpink-47d86`
 
-## Login dan role
+## Akses tanpa login (mulai v29)
+
+Aplikasi langsung terbuka tanpa login Google. Setiap perangkat otomatis masuk secara anonim (Firebase Anonymous Auth) dan dapat melihat serta mencatat kas.
+
+1. Firebase Console → Authentication → Sign-in method → **Anonymous** → Enable → Save.
+2. Salin `firestore.rules` ke Firestore Database → Rules → **Publish**; salin `storage.rules` ke Storage → Rules → **Publish**.
+3. Superadmin masuk dengan **Masuk Google (superadmin)**, lalu menu profil → **Atur PIN admin**.
+4. Anggota yang perlu akses admin memilih menu profil → **Masuk mode admin (PIN)**. Nama untuk catatan audit diatur lewat **Atur nama saya**.
+
+Catatan: siapa pun yang mengetahui tautan aplikasi dapat melihat dan mengubah data kas.
+
+## Login dan role (Google)
 
 1. Aktifkan Google Authentication dan Cloud Firestore pada Firebase.
 2. Salin isi `firestore.rules` ke tab **Firestore Database → Rules**, lalu klik **Publish**.

@@ -2,13 +2,16 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     function isMember() {
+      return request.auth != null;
+    }
+    function hasMemberDoc() {
       return request.auth != null && firestore.exists(/databases/(default)/documents/members/$(request.auth.uid));
     }
     function isAdmin() {
-      return isMember() && firestore.get(/databases/(default)/documents/members/$(request.auth.uid)).data.role in ['admin', 'superadmin'];
+      return hasMemberDoc() && firestore.get(/databases/(default)/documents/members/$(request.auth.uid)).data.role in ['admin', 'superadmin'];
     }
     function isTreasurer() {
-      return isMember() && firestore.get(/databases/(default)/documents/members/$(request.auth.uid)).data.role == 'bendahara';
+      return hasMemberDoc() && firestore.get(/databases/(default)/documents/members/$(request.auth.uid)).data.role == 'bendahara';
     }
     match /albums/{uid}/{fileName} {
       allow read: if isMember();
