@@ -5,7 +5,7 @@ service cloud.firestore {
     // - Siapa pun yang membuka aplikasi otomatis masuk anonim (Firebase Anonymous Auth)
     //   dan hanya dapat MELIHAT data.
     // - Yang dapat mengubah data: superadmin (ristya.onlineshop@gmail.com) dan
-    //   anggota ber-role admin yang login Google (diundang lewat Manajemen pengguna).
+    //   anggota ber-role admin yang didaftarkan lewat Manajemen pengguna (login Google).
     function signedIn() { return request.auth != null; }
     function isSuperAdminClaim() {
       return signedIn() && (
@@ -21,9 +21,18 @@ service cloud.firestore {
     function hasMemberDoc() {
       return signedIn() && exists(/databases/$(database)/documents/members/$(request.auth.uid));
     }
+    // Admin yang didaftarkan di Manajemen pengguna langsung aktif (cukup login Google
+    // dengan Gmail tersebut), tanpa perlu aktivasi terlebih dahulu.
+    function signedEmail() { return signedIn() ? request.auth.token.get('email', '') : ''; }
+    function isListedAdmin() {
+      return signedEmail() != ''
+        && exists(/databases/$(database)/documents/invites/$(signedEmail()))
+        && get(/databases/$(database)/documents/invites/$(signedEmail())).data.role in ['admin', 'superadmin'];
+    }
     function isAdmin() {
       return isSuperAdminClaim()
-        || (hasMemberDoc() && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role in ['admin', 'superadmin']);
+        || (hasMemberDoc() && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role in ['admin', 'superadmin'])
+        || isListedAdmin();
     }
 
     match /members/{uid} {
