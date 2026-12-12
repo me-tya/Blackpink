@@ -358,6 +358,30 @@ html[data-theme=light] .alb-card{background:#fff;border-color:#efcfdc;color:#3d2
 
     .flow-table td.swipe-act{display:none}
     @media(max-width:720px){.flow-table tr.flow-row{position:relative;overflow:hidden;touch-action:pan-y}.flow-table tr.flow-row>td:not(.swipe-act){transform:translateX(var(--sx,0px));transition:transform .22s ease}.flow-table tr.flow-row.sw-drag>td{transition:none!important}.flow-table tr.flow-row>td.swipe-act{display:flex!important;position:absolute;top:0;right:0;bottom:0;width:150px;padding:0;transform:translateX(calc(150px + var(--sx,0px)));transition:transform .22s ease}.swipe-act button{flex:1;border:0;color:#fff;font-weight:700;font-size:13px;padding:0 6px;cursor:pointer}.swipe-act .sw-edit{background:#f5901e}.swipe-act .sw-del{background:#ee4d2d}}
+
+    /* Form transaksi ringkas (v36) */
+    #transactionForm .modal-head{padding:12px 16px}
+    #transactionForm .modal-head h2{font-size:16.5px}
+    #transactionForm .modal-body{padding:12px 16px 14px;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+    #transactionForm .form-grid{display:contents}
+    #transactionForm .modal-body>.field,#transactionForm #typeField{grid-column:1/-1}
+    #transactionForm #typeField{order:0}
+    #transactionForm .field:has(#date){order:1;grid-column:auto}
+    #transactionForm .modal-body>.field:has(#amount){order:2;grid-column:auto}
+    #transactionForm .modal-body>.field:has(#pickName){order:3}
+    #transactionForm .modal-body>.field:has(#pickCategory){order:4}
+    #transactionForm .modal-body>.field:has(#note){order:5}
+    #transactionForm .field{gap:4px}
+    #transactionForm .field label{font-size:12px;line-height:1.2}
+    #transactionForm .field-head{min-height:22px}
+    #transactionForm .field input,#transactionForm .field select,#transactionForm .pick-trigger{height:40px;border-radius:11px;padding:0 12px;font-size:16px}
+    #transactionForm .field{min-width:0}
+    #transactionForm #date{min-width:0;max-width:100%;display:block;-webkit-appearance:none;appearance:none;text-align:left}
+    #transactionForm .type-chips{margin:0;gap:8px}
+    #transactionForm .type-chips button{padding:8px 10px;font-size:13.5px}
+    #transactionForm .list-manage{padding:2px 9px;font-size:10.5px}
+    #transactionForm .modal-foot{padding:10px 16px}
+    #transactionForm .modal-foot .btn{min-height:40px;padding-top:0;padding-bottom:0}
 </style>
 </head>
 <body>
@@ -509,7 +533,7 @@ html[data-theme=light] .alb-card{background:#fff;border-color:#efcfdc;color:#3d2
     function clearPhotoUrls(){for(const url of photoObjectUrls.values())URL.revokeObjectURL(url);photoObjectUrls.clear()}
 
 
-    const APP_VERSION='2026-12-12 v35';
+    const APP_VERSION='2026-12-12 v36';
     const GUEST_NAME_KEY='pink-ledger-guest-name';
     function guestName(){try{return localStorage.getItem(GUEST_NAME_KEY)||''}catch{return ''}}
     function actorName(fallback='Anggota'){if(!user)return fallback;if(user.isAnonymous)return guestName()||'Tamu';return user.displayName||user.email||fallback}
